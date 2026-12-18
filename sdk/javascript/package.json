@@ -23,9 +23,9 @@
     "README.md"
   ],
   "scripts": {
-    "build": "node init && tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'}))\"",
+    "build": "tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'}))\"",
     "prepublishOnly": "npm run build",
-    "dev": "node init && tsc -p tsconfig.esm.json --watch",
+    "dev": "tsc -p tsconfig.esm.json --watch",
     "test": "tsc --noEmit && vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke.mjs",
